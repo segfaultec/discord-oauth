@@ -1,0 +1,12 @@
+{
+    "discord_whitelist": [
+        <user id 1>
+        <user id 2>
+    ],
+    "thread_count": 4,
+    "listen_addr": "0.0.0.0:8080",
+    "redirect_addr": "https://localhost:8080",
+    "discord_client_id": "<client id>",
+    "discord_client_secret": "<client secret>",
+    "session_cookie_name": "discord-oauth-session"
+}

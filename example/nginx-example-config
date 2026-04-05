@@ -1,0 +1,34 @@
+server {
+
+    server_name <domain>
+    
+    location /<path> {
+        auth_request /<path>/auth_test;
+
+        proxy_pass http://127.0.0.1:<content port>;
+
+        proxy_intercept_errors on;
+        error_page 401 = @RedirectToAuth;
+
+        client_max_body_size 0;
+    }
+
+    location @RedirectToAuth {
+        return 302 /<path>/auth_start;
+    }
+
+    location /<path>/auth_test {
+        internal;
+        proxy_pass http://localhost:<discord-oauth port>/auth_test;
+        proxy_set_header Content-Length ""; # auth_request passes in headers, including the Content-Length header, which causes tiny_http to hang waiting for a body that never arrives
+        client_max_body_size 0;
+    }
+
+    location /<path>/auth_start {
+        proxy_pass http://localhost:<discord-oauth port>/auth_start;
+    }
+
+    location /<path>/auth_complete {
+        proxy_pass http://localhost:<discord-oauth port>/auth_complete;
+    }
+}
